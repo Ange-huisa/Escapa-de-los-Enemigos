@@ -1,0 +1,152 @@
+:root {
+  --bg-dark: #060913;
+  --panel-bg: rgba(13, 19, 38, 0.88);
+  --neon-cyan: #00f3ff;
+  --neon-pink: #ff2a85;
+  --neon-purple: #a855f7;
+  --neon-amber: #fbbf24;
+  --neon-emerald: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(0, 243, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(255, 42, 133, 0.08) 0%, transparent 40%);
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-arcade {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Marco del canvas arcade */
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 340px;
+  max-height: 620px;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #080c1a;
+  border: 2px solid rgba(0, 243, 255, 0.35);
+  box-shadow:
+    0 0 25px rgba(0, 243, 255, 0.15),
+    inset 0 0 40px rgba(0, 0, 0, 0.85);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Botones arcade con relieve y brillo */
+.btn-arcade {
+  position: relative;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 0.75rem;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 0 15px rgba(0, 243, 255, 0.25);
+  cursor: pointer;
+}
+
+.btn-arcade:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn-arcade:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.btn-cyan {
+  background: linear-gradient(135deg, #06b6d4, #2563eb);
+  border: 1px solid #67e8f9;
+  color: #ffffff;
+}
+
+.btn-pink {
+  background: linear-gradient(135deg, #ec4899, #e11d48);
+  border: 1px solid #fda4af;
+  color: #ffffff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 0 15px rgba(244, 63, 94, 0.3);
+}
+
+.btn-amber {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border: 1px solid #fde68a;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.btn-ghost {
+  background: rgba(30, 41, 59, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #f8fafc;
+}
+
+/* Animaciones suaves */
+@keyframes pulseGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 22px rgba(0, 243, 255, 0.4);
+  }
+  50% {
+    text-shadow: 0 0 18px rgba(0, 243, 255, 0.95), 0 0 34px rgba(0, 243, 255, 0.7);
+  }
+}
+
+.neon-title {
+  animation: pulseGlow 2.6s infinite ease-in-out;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.22); }
+  50% { transform: scale(0.95); }
+}
+
+.heart-active {
+  animation: heartBeat 1.4s infinite ease-in-out;
+  filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.8));
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 1rem;
+}
+
+/* Controles táctiles D-Pad */
+.dpad-btn {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(0, 243, 255, 0.4);
+  border-radius: 0.75rem;
+  color: #00f3ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  transition: background 0.1s, transform 0.1s;
+}
+
+.dpad-btn:active,
+.dpad-btn.pressed {
+  background: rgba(0, 243, 255, 0.3);
+  transform: scale(0.93);
+}
